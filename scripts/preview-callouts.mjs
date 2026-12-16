@@ -5,7 +5,7 @@
 // using the freshly-built styles.css, screenshots it via headless Chrome,
 // and writes the PNG to _inputs/callout-preview-<timestamp>.png.
 //
-// Pre-release visual gate (see CLAUDE.md § UI visual-verification gate):
+// Pre-release visual gate (see AGENTS.md § UI visual-verification gate):
 // run this before tagging any release that touches callout or link styling
 // so the operator confirms the actual rendered look before BRAT picks it up.
 //
