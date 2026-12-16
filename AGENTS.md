@@ -1,5 +1,7 @@
 # Workdesk Operating System — Plugin Repo Instructions
 
+> Codex, Gemini, and any agent that stops at this repo's root: read `../AGENTS.md`, `../../AGENTS.md`, and `../../../AGENTS.md` first. They hold the Benali rules this repo builds on, including the working rules and how work is tracked in Linear. Claude Code loads them on its own.
+
 ## Release discipline — always cut a release after landing changes
 
 **Rule:** After every merge to `main` that lands behavior or visible UI changes, cut a release. Do not leave shipped changes sitting on `main` — BRAT pulls from GitHub Release tags, not from `main` HEAD, so any operator running `/update` (or BRAT's "Check for updates") will receive the OLD release until a new one is tagged.
@@ -76,7 +78,7 @@ For any UI-touching change:
 ### What NOT to do
 
 - Do not skip preview-callouts on a "small CSS change." `border-radius: 8px` vs `10px` is the kind of change that lints clean and ships wrong.
-- Do not run `pnpm release` until step 5 has happened. The CLAUDE.md release-discipline rule above says "cut a release after landing changes" — this rule scopes *when* that release fires.
+- Do not run `pnpm release` until step 5 has happened. The release-discipline rule above says "cut a release after landing changes" — this rule scopes *when* that release fires.
 - Do not paraphrase the screenshot in conversation ("looks borderless to me"). The operator's eyes are the gate; your description is not a substitute.
 - Do not declare the gate satisfied with build-pipeline checks alone. Programmatic verification is necessary but not sufficient for visual changes — this is the lesson named in the 2026-05-24 visual design pass session log, and it bit again on 2026-05-26 (v1.7.1 shipped a borderless callout the operator hadn't asked for). The gate exists because that pattern keeps recurring.
 
